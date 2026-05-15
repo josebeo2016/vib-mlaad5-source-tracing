@@ -1,0 +1,507 @@
+{
+  "Chatterbox": {
+    "source": "Chatterbox",
+    "acoustic": "llama_t3",
+    "vocoder": "hifigan"
+  },
+  "FishTTS": {
+    "source": "FishTTS",
+    "acoustic": "fish-speech",
+    "vocoder": "firefly-gan"
+  },
+  "IndicF5": {
+    "source": "IndicF5",
+    "acoustic": "f5-tts",
+    "vocoder": "vocos"
+  },
+  "Indri-TTS-0.1": {
+    "source": "Indri-TTS-0.1",
+    "acoustic": "gpt2",
+    "vocoder": "mimi"
+  },
+  "Llasa-1B": {
+    "source": "Llasa-1B",
+    "acoustic": "llama",
+    "vocoder": "xcodec2"
+  },
+  "Llasa-1B-Multilingual": {
+    "source": "Llasa-1B-Multilingual",
+    "acoustic": "llama",
+    "vocoder": "xcodec2"
+  },
+  "Llasa-3B": {
+    "source": "Llasa-3B",
+    "acoustic": "llama",
+    "vocoder": "xcodec2"
+  },
+  "Llasa-8B": {
+    "source": "Llasa-8B",
+    "acoustic": "llama",
+    "vocoder": "xcodec2"
+  },
+  "Mars5": {
+    "source": "Mars5",
+    "acoustic": "Mars5",
+    "vocoder": "encodec"
+  },
+  "MatchaTTS": {
+    "source": "MatchaTTS",
+    "acoustic": "matcha-tts",
+    "vocoder": "hifigan"
+  },
+  "MegaTTS3": {
+    "source": "MegaTTS3",
+    "acoustic": "megatts3",
+    "vocoder": "wavevae"
+  },
+  "MeloTTS": {
+    "source": "MeloTTS",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "Metavoice-1B": {
+    "source": "Metavoice-1B",
+    "acoustic": "Metavoice",
+    "vocoder": "encodec"
+  },
+  "Nari Dia-1.6B": {
+    "source": "Nari Dia-1.6B",
+    "acoustic": "dia",
+    "vocoder": "dac"
+  },
+  "OpenVoiceV2": {
+    "source": "OpenVoiceV2",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "Openaudio-S1-Mini": {
+    "source": "Openaudio-S1-Mini",
+    "acoustic": "qwen3",
+    "vocoder": "dac-like"
+  },
+  "Resemble.ai (April 12th, 2025)": {
+    "source": "Resemble.ai (April 12th, 2025)",
+    "acoustic": "proprietary_closed_source",
+    "vocoder": "proprietary_closed_source"
+  },
+  "Spark-TTS-0.5B": {
+    "source": "Spark-TTS-0.5B",
+    "acoustic": "qwen2.5",
+    "vocoder": "bicodec"
+  },
+  "Veena": {
+    "source": "Veena",
+    "acoustic": "llama",
+    "vocoder": "snac"
+  },
+  "WhisperSpeech": {
+    "source": "WhisperSpeech",
+    "acoustic": "WhisperSpeech",
+    "vocoder": "vocos"
+  },
+  "ZipVoice": {
+    "source": "ZipVoice",
+    "acoustic": "zipformer-cfm",
+    "vocoder": "vocos"
+  },
+  "e2-tts": {
+    "source": "e2-tts",
+    "acoustic": "e2-tts",
+    "vocoder": "bigvgan"
+  },
+  "f5-tts": {
+    "source": "f5-tts",
+    "acoustic": "f5-tts",
+    "vocoder": "vocos"
+  },
+  "facebook_mms-tts-deu": {
+    "source": "facebook_mms-tts-deu",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "facebook_mms-tts-eng": {
+    "source": "facebook_mms-tts-eng",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "facebook_mms-tts-fin": {
+    "source": "facebook_mms-tts-fin",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "facebook_mms-tts-fra": {
+    "source": "facebook_mms-tts-fra",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "facebook_mms-tts-hun": {
+    "source": "facebook_mms-tts-hun",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "facebook_mms-tts-nld": {
+    "source": "facebook_mms-tts-nld",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "facebook_mms-tts-ron": {
+    "source": "facebook_mms-tts-ron",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "facebook_mms-tts-rus": {
+    "source": "facebook_mms-tts-rus",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "facebook_mms-tts-swe": {
+    "source": "facebook_mms-tts-swe",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "facebook_mms-tts-ukr": {
+    "source": "facebook_mms-tts-ukr",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "griffin_lim": {
+    "source": "griffin_lim",
+    "acoustic": "tacotron",
+    "vocoder": "griffin_lim"
+  },
+  "kokoro": {
+    "source": "kokoro",
+    "acoustic": "styletts2",
+    "vocoder": "istftnet"
+  },
+  "microsoft_speecht5_tts": {
+    "source": "microsoft_speecht5_tts",
+    "acoustic": "speecht5",
+    "vocoder": "hifigan"
+  },
+  "optispeech": {
+    "source": "optispeech",
+    "acoustic": "optispeech",
+    "vocoder": "wavenext"
+  },
+  "orpheus-tts-0.1-finetune": {
+    "source": "orpheus-tts-0.1-finetune",
+    "acoustic": "llama",
+    "vocoder": "snac"
+  },
+  "parler_tts_large_v1": {
+    "source": "parler_tts_large_v1",
+    "acoustic": "parler",
+    "vocoder": "dac"
+  },
+  "parler_tts_mini_v0.1": {
+    "source": "parler_tts_mini_v0.1",
+    "acoustic": "parler",
+    "vocoder": "dac"
+  },
+  "parler_tts_mini_v1": {
+    "source": "parler_tts_mini_v1",
+    "acoustic": "parler",
+    "vocoder": "dac"
+  },
+  "sesame_csm": {
+    "source": "sesame_csm",
+    "acoustic": "llama",
+    "vocoder": "mimi"
+  },
+  "suno_bark": {
+    "source": "suno_bark",
+    "acoustic": "bark",
+    "vocoder": "encodec"
+  },
+  "suno_bark-small": {
+    "source": "suno_bark-small",
+    "acoustic": "bark",
+    "vocoder": "encodec"
+  },
+  "tts_models_bg_cv_vits": {
+    "source": "tts_models_bg_cv_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_bn_custom_vits-female": {
+    "source": "tts_models_bn_custom_vits-female",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_bn_custom_vits-male": {
+    "source": "tts_models_bn_custom_vits-male",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_cs_cv_vits": {
+    "source": "tts_models_cs_cv_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_da_cv_vits": {
+    "source": "tts_models_da_cv_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_de_css10_vits-neon": {
+    "source": "tts_models_de_css10_vits-neon",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_de_thorsten_tacotron2-DCA": {
+    "source": "tts_models_de_thorsten_tacotron2-DCA",
+    "acoustic": "tacotron2",
+    "vocoder": "fullband-melgan"
+  },
+  "tts_models_de_thorsten_tacotron2-DDC": {
+    "source": "tts_models_de_thorsten_tacotron2-DDC",
+    "acoustic": "tacotron2",
+    "vocoder": "hifigan"
+  },
+  "tts_models_de_thorsten_vits": {
+    "source": "tts_models_de_thorsten_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_el_cv_vits": {
+    "source": "tts_models_el_cv_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_en_blizzard2013_capacitron-t2-c50": {
+    "source": "tts_models_en_blizzard2013_capacitron-t2-c50",
+    "acoustic": "tacotron2",
+    "vocoder": "hifigan"
+  },
+  "tts_models_en_ek1_tacotron2": {
+    "source": "tts_models_en_ek1_tacotron2",
+    "acoustic": "tacotron2",
+    "vocoder": "wavegrad"
+  },
+  "tts_models_en_jenny_jenny": {
+    "source": "tts_models_en_jenny_jenny",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_en_ljspeech_fast_pitch": {
+    "source": "tts_models_en_ljspeech_fast_pitch",
+    "acoustic": "fast_pitch",
+    "vocoder": "hifigan"
+  },
+  "tts_models_en_ljspeech_glow-tts": {
+    "source": "tts_models_en_ljspeech_glow-tts",
+    "acoustic": "glow-tts",
+    "vocoder": "multi-melgan"
+  },
+  "tts_models_en_ljspeech_neural_hmm": {
+    "source": "tts_models_en_ljspeech_neural_hmm",
+    "acoustic": "neural_hmm",
+    "vocoder": "hifigan"
+  },
+  "tts_models_en_ljspeech_overflow": {
+    "source": "tts_models_en_ljspeech_overflow",
+    "acoustic": "overflow",
+    "vocoder": "hifigan"
+  },
+  "tts_models_en_ljspeech_speedy-speech": {
+    "source": "tts_models_en_ljspeech_speedy-speech",
+    "acoustic": "speedy-speech",
+    "vocoder": "melgan"
+  },
+  "tts_models_en_ljspeech_tacotron2-DCA": {
+    "source": "tts_models_en_ljspeech_tacotron2-DCA",
+    "acoustic": "tacotron2",
+    "vocoder": "multi-melgan"
+  },
+  "tts_models_en_ljspeech_tacotron2-DDC": {
+    "source": "tts_models_en_ljspeech_tacotron2-DDC",
+    "acoustic": "tacotron2",
+    "vocoder": "hifigan"
+  },
+  "tts_models_en_ljspeech_tacotron2-DDC_ph": {
+    "source": "tts_models_en_ljspeech_tacotron2-DDC_ph",
+    "acoustic": "tacotron2",
+    "vocoder": "univnet"
+  },
+  "tts_models_en_ljspeech_vits": {
+    "source": "tts_models_en_ljspeech_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_en_ljspeech_vits--neon": {
+    "source": "tts_models_en_ljspeech_vits--neon",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_en_multi-dataset_tortoise-v2": {
+    "source": "tts_models_en_multi-dataset_tortoise-v2",
+    "acoustic": "tortoise",
+    "vocoder": "univnet"
+  },
+  "tts_models_en_sam_tacotron-DDC": {
+    "source": "tts_models_en_sam_tacotron-DDC",
+    "acoustic": "tacotron2",
+    "vocoder": "hifigan"
+  },
+  "tts_models_es_css10_vits": {
+    "source": "tts_models_es_css10_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_es_mai_tacotron2-DDC": {
+    "source": "tts_models_es_mai_tacotron2-DDC",
+    "acoustic": "tacotron2",
+    "vocoder": "fullband-melgan"
+  },
+  "tts_models_et_cv_vits": {
+    "source": "tts_models_et_cv_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_fa_custom_glow-tts": {
+    "source": "tts_models_fa_custom_glow-tts",
+    "acoustic": "glow-tts",
+    "vocoder": "hifigan"
+  },
+  "tts_models_fi_css10_vits": {
+    "source": "tts_models_fi_css10_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_fr_css10_vits": {
+    "source": "tts_models_fr_css10_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_fr_mai_tacotron2-DDC": {
+    "source": "tts_models_fr_mai_tacotron2-DDC",
+    "acoustic": "tacotron2",
+    "vocoder": "fullband-melgan"
+  },
+  "tts_models_ga_cv_vits": {
+    "source": "tts_models_ga_cv_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_hr_cv_vits": {
+    "source": "tts_models_hr_cv_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_hu_css10_vits": {
+    "source": "tts_models_hu_css10_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_it_mai_female_glow-tts": {
+    "source": "tts_models_it_mai_female_glow-tts",
+    "acoustic": "glow-tts",
+    "vocoder": "hifigan"
+  },
+  "tts_models_it_mai_female_vits": {
+    "source": "tts_models_it_mai_female_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_it_mai_male_glow-tts": {
+    "source": "tts_models_it_mai_male_glow-tts",
+    "acoustic": "glow-tts",
+    "vocoder": "hifigan"
+  },
+  "tts_models_it_mai_male_vits": {
+    "source": "tts_models_it_mai_male_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_lt_cv_vits": {
+    "source": "tts_models_lt_cv_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_lv_cv_vits": {
+    "source": "tts_models_lv_cv_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_mt_cv_vits": {
+    "source": "tts_models_mt_cv_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_multilingual_multi-dataset_bark": {
+    "source": "tts_models_multilingual_multi-dataset_bark",
+    "acoustic": "bark",
+    "vocoder": "encodec"
+  },
+  "tts_models_multilingual_multi-dataset_xtts_v1.1": {
+    "source": "tts_models_multilingual_multi-dataset_xtts_v1.1",
+    "acoustic": "xtts_v1.1",
+    "vocoder": "univnet"
+  },
+  "tts_models_multilingual_multi-dataset_xtts_v2": {
+    "source": "tts_models_multilingual_multi-dataset_xtts_v2",
+    "acoustic": "xtts_v2",
+    "vocoder": "hifigan"
+  },
+  "tts_models_pl_mai_female_vits": {
+    "source": "tts_models_pl_mai_female_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_pt_cv_vits": {
+    "source": "tts_models_pt_cv_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_ro_cv_vits": {
+    "source": "tts_models_ro_cv_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_sk_cv_vits": {
+    "source": "tts_models_sk_cv_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_sl_cv_vits": {
+    "source": "tts_models_sl_cv_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_sv_cv_vits": {
+    "source": "tts_models_sv_cv_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_tr_common-voice_glow-tts": {
+    "source": "tts_models_tr_common-voice_glow-tts",
+    "acoustic": "glow-tts",
+    "vocoder": "hifigan"
+  },
+  "tts_models_uk_mai_glow-tts": {
+    "source": "tts_models_uk_mai_glow-tts",
+    "acoustic": "glow-tts",
+    "vocoder": "multi-melgan"
+  },
+  "tts_models_uk_mai_vits": {
+    "source": "tts_models_uk_mai_vits",
+    "acoustic": "vits",
+    "vocoder": "hifigan"
+  },
+  "tts_models_zh-CN_baker_tacotron2-DDC-GST": {
+    "source": "tts_models_zh-CN_baker_tacotron2-DDC-GST",
+    "acoustic": "tacotron2",
+    "vocoder": "hifigan"
+  },
+  "vixTTS": {
+    "source": "vixTTS",
+    "acoustic": "xtts_v2",
+    "vocoder": "hifigan"
+  },
+  "zonosTTS-v0.1": {
+    "source": "zonosTTS-v0.1",
+    "acoustic": "zonos",
+    "vocoder": "dac"
+  }
+}

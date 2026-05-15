@@ -1,0 +1,27 @@
+model:
+  name: wav2vec2_vib_gelu
+  flag_fix_ssl: false
+  contra_mode: 'all'
+  loss_type: 1
+  nclasses: auto
+  xlsr:
+    num_layers: null
+    order: 'first'
+    custom_order: null
+  is_freeze_frontend: false
+data:
+  name: ST_E2E
+  kwargs:
+    ratio: 1
+    spoof_category: 'source'
+    mode: 'E2E'
+    vocoders: []
+    augmentation_methods: ['RawBoost12']
+    num_additional_real: 3
+    num_additional_spoof: 3
+    trim_length: 96000
+    wav_samp_rate: 16000
+    online_aug: true
+    aug_dir: './augmentation/'
+    noise_path: './musan'
+    rir_path: './RIRS_NOISES'

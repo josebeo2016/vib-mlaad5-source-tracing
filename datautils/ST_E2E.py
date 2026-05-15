@@ -11,6 +11,7 @@ from core_scripts.data_io import wav_tools as nii_wav_tools
 from datautils.RawBoost import ISD_additive_noise,LnL_convolutive_noise,SSI_additive_noise,normWav
 import logging
 import random
+import csv
 from datautils.dataio import pad, load_audio
 # augwrapper
 from datautils.augwrapper import SUPPORTED_AUGMENTATION
@@ -28,6 +29,23 @@ from logger import setup_logging
 setup_logging()
 logger = logging.getLogger(__name__)
 
+SPOOF_COLUMNS = ['path', 'acoustic', 'vocoder', 'vocoder2', 'e2e', 'source']
+
+def _read_spoof_scp(path):
+    df = pd.read_csv(path, sep=",", header=None, quotechar='"')
+    if df.shape[1] == 5:
+        df.columns = ['path', 'acoustic', 'vocoder', 'vocoder2', 'e2e']
+        df['source'] = df['acoustic']
+    elif df.shape[1] == 6:
+        df.columns = SPOOF_COLUMNS
+    else:
+        raise ValueError(f"Unexpected spoof scp format in {path}: {df.shape[1]} columns")
+    return df
+
+def _read_first_csv_column(path):
+    with open(path, newline='') as f:
+        return [row[0] for row in csv.reader(f) if row]
+
 def genList(dir_meta, is_train=False, is_eval=False, is_dev=False):
     # bonafide: 1, spoof: 0
     d_meta = {}
@@ -41,27 +59,20 @@ def genList(dir_meta, is_train=False, is_eval=False, is_dev=False):
     elif is_eval:
         metafile = os.path.join(dir_meta, 'scp/eval.lst')
         
-    with open(metafile, 'r') as f:
-        l_meta = f.readlines()
-    
     if (is_train):
-        for line in l_meta:
-            utt = line.strip().split()
-            file_list.append(utt[0])
-            d_meta[utt[0]] = 1
+        for utt in _read_first_csv_column(metafile):
+            file_list.append(utt)
+            d_meta[utt] = 1
         return d_meta,file_list
     
     if (is_dev):
-        for line in l_meta:
-            utt = line.strip().split()
-            file_list.append(utt[0])
-            d_meta[utt[0]] = 1
+        for utt in _read_first_csv_column(metafile):
+            file_list.append(utt)
+            d_meta[utt] = 1
         return d_meta,file_list
     
     elif(is_eval):
-        for line in l_meta:
-            utt = line.strip().split(',')[0]
-            file_list.append(utt)
+        file_list = _read_first_csv_column(metafile)
         return d_meta,file_list
 
 
@@ -75,7 +86,7 @@ class Dataset_for(Dataset):
             list_IDs (string): Path to the .lst file with real audio filenames.
             vocoders (list): list of vocoder names.
             augmentation_methods (list): List of augmentation methods to apply.
-            spoof_category: acoustic, vocoder, vocoder2
+            spoof_category: acoustic, vocoder, vocoder2, source
             mode: E2E, 2stage
         """
         self.args = args
@@ -108,8 +119,10 @@ class Dataset_for(Dataset):
         self.list_IDs = self.list_IDs[:int(ratio*len(self.list_IDs))]
         # read spoof_train and spoof_dev list from scp
 
-        self.spoof_train = pd.read_csv(os.path.join(base_dir, 'scp/spoof_train.lst'), sep=",", header=None, names=['path', 'acoustic', 'vocoder', 'vocoder2', 'e2e'])
-        self.spoof_dev = pd.read_csv(os.path.join(base_dir, 'scp/spoof_dev.lst'), sep=",", header=None, names=['path', 'acoustic', 'vocoder', 'vocoder2', 'e2e'])
+        self.spoof_train = _read_spoof_scp(os.path.join(base_dir, 'scp/spoof_train.lst'))
+        self.spoof_dev = _read_spoof_scp(os.path.join(base_dir, 'scp/spoof_dev.lst'))
+        if spoof_category not in self.spoof_train.columns:
+            raise ValueError(f"Unknown spoof_category '{spoof_category}'. Available: {list(self.spoof_train.columns)}")
         
         # filter unknown classes
         self.spoof_train = self.spoof_train[self.spoof_train[spoof_category] != 'unknown']
@@ -245,8 +258,7 @@ class Dataset_for(Dataset):
         return info, batch_data, Tensor(label)
 
 class Dataset_for_eval(Dataset):
-    # [TODO]
-    def __init__(self, list_IDs, base_dir, max_len=64600, padding_type="zero"):
+    def __init__(self, list_IDs, base_dir, max_len=64600, padding_type="zero", **kwargs):
         self.list_IDs = list_IDs
         self.base_dir = os.path.join(base_dir)
         self.cut=max_len

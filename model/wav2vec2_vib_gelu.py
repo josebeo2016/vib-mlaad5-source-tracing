@@ -4,10 +4,10 @@ import torch.nn.functional as F
 
 try:
     from model.loss_metrics import supcon_loss
-    from model.wav2vec2_960 import SSLModel
+    from model.wav2vec2_128 import SSLModel
 except:
     from loss_metrics import supcon_loss
-    from .wav2vec2_960 import SSLModel
+    from .wav2vec2_128 import SSLModel
 
 
 ___author__ = "Phuc Doan"

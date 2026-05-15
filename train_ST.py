@@ -13,6 +13,7 @@ from core_scripts.startup_config import set_random_seed
 
 import importlib
 import time
+import pandas as pd
 
 from model.loss_metrics import loss_custom
 from tensorboardX import SummaryWriter
@@ -333,6 +334,35 @@ def load_state_dict_with_mismatch_handling(model, state_dict):
 
     model.load_state_dict(model_dict)
 
+def infer_num_classes(config, database_path):
+    nclasses = config['model'].get('nclasses', 2)
+    if not isinstance(nclasses, str) or nclasses.lower() != 'auto':
+        return
+
+    data_kwargs = config['data'].get('kwargs', {})
+    mode = data_kwargs.get('mode', 'E2E')
+    if mode != 'E2E':
+        config['model']['nclasses'] = 2
+        print("Inferred nclasses: 2")
+        return
+
+    spoof_category = data_kwargs.get('spoof_category', 'acoustic')
+    scp_path = os.path.join(database_path, 'scp', 'spoof_train.lst')
+    df = pd.read_csv(scp_path, sep=",", header=None, quotechar='"')
+    if df.shape[1] == 5:
+        df.columns = ['path', 'acoustic', 'vocoder', 'vocoder2', 'e2e']
+        df['source'] = df['acoustic']
+    elif df.shape[1] == 6:
+        df.columns = ['path', 'acoustic', 'vocoder', 'vocoder2', 'e2e', 'source']
+    else:
+        raise ValueError(f"Unexpected spoof scp format in {scp_path}: {df.shape[1]} columns")
+    if spoof_category not in df.columns:
+        raise ValueError(f"Unknown spoof_category '{spoof_category}'. Available: {list(df.columns)}")
+
+    classes = df[df[spoof_category] != 'unknown'][spoof_category].dropna().unique()
+    config['model']['nclasses'] = len(classes) + 1
+    print(f"Inferred nclasses: {config['model']['nclasses']} (bonafide + {len(classes)} spoof classes)")
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='ASVspoof2021 baseline system')
     # Dataset
@@ -449,6 +479,7 @@ if __name__ == '__main__':
 
     # load config file
     config = yaml.load(open(args.config, 'r'), Loader=yaml.FullLoader)
+    infer_num_classes(config, args.database_path)
 
     # dynamic load datautils based on name in config file
     genList = importlib.import_module('datautils.'+config['data']['name']).genList
